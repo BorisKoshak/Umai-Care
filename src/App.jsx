@@ -9,23 +9,21 @@ function App() {
     sendSuggestion(suggestion);}
   function sendSuggestion(suggestion){
     fetch(`http://localhost:3000/suggestions/${suggestion}`, {method: 'GET', headers: {'Content-Type': 'application/json'}});}
+  function sendEmergency(){
+    fetch(``)
+  }
   return (
     <>
       <header>
-        <img src={`${import.meta.env.BASE_URL}NSAC.png`} alt="NasaSpaceAppsChallenge" draggable={false} onClick={() => setPage("MainPage")}/>
-        <h1 className="michroma-regular"><a href="https://www.spaceappschallenge.org/2026/" target="_blank" rel="noopener noreferrer">NASA SpaceAppsChallenge 2026</a></h1>
-        <img src={`${import.meta.env.BASE_URL}Logo.png`} alt="SpaceEquinox" draggable={false} onClick={() => setPage("MainPage")}/>
+        <h1 className="michroma-regular">Umai Care App</h1>
       </header>
       <div className="App">
         {(page == "MainPage") ? <section className="MainPage Home">
-          <img src={`${import.meta.env.BASE_URL}SE.png`} alt="Background" draggable={false}  className="SpaceEquinoxBackground"/>
+          <img src={`${import.meta.env.BASE_URL}BG4.jpg`} alt="Background" draggable={false}  className="SpaceEquinoxBackground"/>
           <nav className="MainPageNav hover">
-            <h1 className="michroma-regular">SpaceEquinox</h1>
-            <p>Health Monitoring Software for Astronauts on Space Missions</p>
-            <img src={`${import.meta.env.BASE_URL}WorkPlace.jpg`} alt="SpaceEquinox WorkSpace" draggable={false}/>
+            <h1 className="michroma-regular">Emergency</h1>
             <nav id="MainPageNavButtons">
-              <button className="michroma-regular" onClick={() => setPage("About")}>About</button>
-              <button className="michroma-regular" onClick={() => setPage("Contact")}>Contact</button>
+              <button style={{'height':'100px'}} className="michroma-regular" onClick={() => sendEmergency()}>SOS</button>
             </nav>
           </nav>
         </section> : 
@@ -62,7 +60,6 @@ function App() {
         </section> : null}
       </div>
       <footer>
-        <h1 className="michroma-regular"><a href="https://www.spaceappschallenge.org/2026/find-a-team/spaceequinox/" target="_blank" rel="noopener noreferrer">Team SpaceEquinox</a></h1>
         <p>Kazakhstan, 2026</p>
       </footer>
     </>
